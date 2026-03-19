@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Chat & Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="p white.jpeg" alt="Logo" class="logo">
+                <h1>Bienvenido</h1>
+                <p>Ingresa para comenzar</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="email" placeholder="Usuario (ej. adm)" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <div class="login-footer">
+                <p>¿No tienes cuenta? <a href="#" id="go-to-register">Regístrate</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div id="register-screen" class="screen hidden">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="p white.jpeg" alt="Logo" class="logo">
+                <h1>Crea tu cuenta</h1>
+                <p>Regístrate para continuar</p>
+            </div>
+            <form id="register-form">
+                <div class="input-group">
+                    <input type="text" id="reg-name" placeholder="Nombre completo" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn-primary">Registrarse</button>
+            </form>
+            <div class="login-footer">
+                <p>¿Ya tienes cuenta? <a href="#" id="back-to-login">Inicia sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="screen hidden">
+        <header class="main-header">
+            <div class="header-content">
+                <img src="p white.jpeg" alt="Logo" class="mini-logo">
+                <h2>Chat Diego</h2>
+            </div>
+            <button class="logout-btn btn-icon">Salir</button>
+        </header>
+
+        <main id="chat-messages" class="chat-messages">
+            <div class="message bot">
+                <div class="message-content">
+                    ¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+        </main>
+
+        <footer class="chat-footer">
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="Escribe un mensaje..." autocomplete="off">
+                <button type="submit" class="btn-send">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+    </div>
+
+    <!-- Dashboard Screen (Admin Only) -->
+    <div id="dashboard-screen" class="screen hidden">
+        <header class="main-header">
+            <div class="header-content">
+                <img src="p white.jpeg" alt="Logo" class="mini-logo">
+                <h2>Panel de Administración</h2>
+            </div>
+            <button class="logout-btn btn-icon">Salir</button>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Productos Vendidos Hoy</span>
+                    <span class="stat-value">48</span>
+                    <div class="stat-trend">+12% vs ayer</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pedidos Pendientes</span>
+                    <span class="stat-value">7</span>
+                    <div class="stat-trend highlight">Acción requerida</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Ganancias Totales</span>
+                    <span class="stat-value">$1,240.50</span>
+                    <div class="stat-trend">+8% este mes</div>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+                <button class="action-btn">Generar Reporte</button>
+                <button id="view-inventory-btn" class="action-btn">Ver Inventario</button>
+                <button class="action-btn">Ver Ventas</button>
+                <button class="action-btn">Ver Usuarios</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Inventory Screen -->
+    <div id="inventory-screen" class="screen hidden">
+        <header class="main-header">
+            <div class="header-content">
+                <button id="back-to-dashboard" class="btn-icon">←</button>
+                <img src="p white.jpeg" alt="Logo" class="mini-logo">
+                <h2>Inventario</h2>
+            </div>
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" id="inventory-search" placeholder="Buscar producto...">
+                </div>
+                <button id="add-product-btn" class="btn-icon plus-btn" title="Crear nuevo producto">+</button>
+                <button class="logout-btn btn-icon">Salir</button>
+            </div>
+        </header>
+
+        <main class="inventory-content">
+            <div id="inventory-grid" class="product-grid">
+                <!-- Products will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Sales Screen -->
+    <div id="sales-screen" class="screen hidden">
+        <header class="main-header">
+            <div class="header-content">
+                <button id="back-to-dashboard-sales" class="btn-icon">←</button>
+                <img src="p white.jpeg" alt="Logo" class="mini-logo">
+                <h2>Registro de Ventas</h2>
+            </div>
+            <button class="logout-btn btn-icon">Salir</button>
+        </header>
+        <main class="sales-content">
+            <div id="sales-list" class="sales-list"></div>
+        </main>
+    </div>
+
+    <!-- Users Screen -->
+    <div id="users-screen" class="screen hidden">
+        <header class="main-header">
+            <div class="header-content">
+                <button id="back-to-dashboard-users" class="btn-icon">←</button>
+                <img src="p white.jpeg" alt="Logo" class="mini-logo">
+                <h2>Gestión de Usuarios</h2>
+            </div>
+            <button class="logout-btn btn-icon">Salir</button>
+        </header>
+
+        <main class="users-content">
+            <div class="users-header-info" style="margin-bottom: 2rem; color: var(--text);">
+                <h3>Ranking de Usuarios</h3>
+                <p>Ordenado por mayor gasto acumulado.</p>
+            </div>
+            <div id="users-list" class="users-list">
+                <!-- Users will be injected here via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Report Screen -->
+    <div id="report-screen" class="screen hidden">
+        <header class="main-header">
+            <div class="header-content">
+                <button id="back-to-dashboard-reports" class="btn-icon">←</button>
+                <img src="p white.jpeg" alt="Logo" class="mini-logo">
+                <h2>Reporte de Ventas</h2>
+            </div>
+            <button class="logout-btn btn-icon">Salir</button>
+        </header>
+
+        <main class="report-content">
+            <div class="report-selection" style="background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                <label style="font-weight: 600; color: var(--text);">Periodo del Reporte:</label>
+                <select id="report-range" style="padding: 0.8rem; border-radius: 12px; border: 1px solid rgba(160, 122, 234, 0.2); background: #f8f6ff; outline: none; cursor: pointer;">
+                    <option value="1dia">Último día</option>
+                    <option value="1mes">Último mes</option>
+                    <option value="3meses">Últimos 3 meses</option>
+                    <option value="6meses">Últimos 6 meses</option>
+                    <option value="1ano">Último año</option>
+                </select>
+                <button id="run-report-btn" class="btn-primary" style="margin: 0; width: auto; padding: 0.8rem 2rem;">Generar</button>
+            </div>
+
+            <div id="report-results" class="hidden">
+                <div class="stats-grid" style="margin-bottom: 2.5rem;">
+                    <div class="stat-card">
+                        <span class="stat-label">Ventas Totales</span>
+                        <span class="stat-value" id="rep-total-sales">$0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Pedidos Recibidos</span>
+                        <span class="stat-value" id="rep-total-orders">0</span>
+                    </div>
+                </div>
+                <div class="chart-container" style="background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Data injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Editor Modal -->
+    <div id="editor-modal" class="modal hidden" style="z-index: 200;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-editor">&times;</span>
+            <h2 id="editor-title" style="margin-bottom: 20px; color: var(--primary);">Crear Producto</h2>
+            <form id="product-form" class="editor-form">
+                <input type="hidden" id="edit-id">
+                <div class="input-group" style="text-align: left;">
+                    <label
+                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-light); text-transform: uppercase;">Nombre:</label>
+                    <input type="text" id="edit-name" placeholder="Nombre del producto" required>
+                </div>
+                <div class="input-group" style="text-align: left;">
+                    <label
+                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-light); text-transform: uppercase;">Precio:</label>
+                    <input type="text" id="edit-price" placeholder="$0.00" required>
+                </div>
+                <div class="input-group" style="text-align: left;">
+                    <label
+                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-light); text-transform: uppercase;">Imagen
+                        (Nombre archivo):</label>
+                    <input type="text" id="edit-image" placeholder="p1.jpg" required>
+                </div>
+                <div class="input-group" style="text-align: left;">
+                    <label
+                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-light); text-transform: uppercase;">Características:</label>
+                    <input type="text" id="edit-features" placeholder="Características principales">
+                </div>
+                <div class="input-group" style="text-align: left;">
+                    <label
+                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-light); text-transform: uppercase;">Materiales:</label>
+                    <input type="text" id="edit-materials" placeholder="Materiales utilizados">
+                </div>
+                <div class="input-group" style="text-align: left;">
+                    <label
+                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-light); text-transform: uppercase;">Variaciones:</label>
+                    <input type="text" id="edit-variations" placeholder="Colores, tallas, etc.">
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 20px;">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
